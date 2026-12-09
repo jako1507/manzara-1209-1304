@@ -1,0 +1,411 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manzara</title><style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--acc:#C89B3C;--cols:2}
+html,body{height:100%}
+body{font-family:Roboto,-apple-system,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column;transition:background .3s,color .3s;padding-top:34px}
+#app[data-theme=dark]{background:#0F1317;color:#F2EEE6;--srf:#171D24;--srf2:#1E252E;--line:#2A323C;--sub:#9AA3AD;--dim:#6E7883;--scrim:rgba(6,8,11,.85)}
+#app[data-theme=light]{background:#F4F1EA;color:#1C2126;--srf:#FFFFFF;--srf2:#EDE8DD;--line:#DDD6C8;--sub:#5C6670;--dim:#93999F;--scrim:rgba(244,241,234,.9)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--acc);border-radius:6px;opacity:.5}
+*{scrollbar-width:thin;scrollbar-color:var(--acc) transparent}
+button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer}
+img{display:block}
+.hdr{flex:none;padding:8px 16px 0;position:relative;z-index:5}
+.hdr-top{display:flex;align-items:center;gap:8px;padding:6px 0 10px}
+.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800;letter-spacing:.01em}
+.brand svg{flex:none}
+.pill{font-size:10px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:2px 8px;opacity:.9}
+.hdr-actions{margin-left:auto;display:flex;gap:7px}
+.hbtn{width:36px;height:36px;border-radius:11px;background:var(--srf);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--sub);transition:.2s}
+.hbtn:active{transform:scale(.92)}
+.search-row{display:none;align-items:center;gap:8px;background:var(--srf);border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:10px}
+#app.search-open .search-row{display:flex}
+.search-row input{flex:1;background:none;border:none;padding:11px 0;font-size:14px;color:inherit}
+.search-row input:focus{outline:none}
+.search-row svg{color:var(--dim);flex:none}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 14px;border-radius:99px;font-size:12px;font-weight:600;background:var(--srf);border:1px solid var(--line);color:var(--sub);transition:.2s}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#141414}
+#app[data-theme=light] .chip.on{color:#fff}
+.chip:active{transform:scale(.94)}
+#main{flex:1;overflow-y:auto;padding:2px 16px 16px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:11px}
+.card{position:relative;border-radius:17px;overflow:hidden;aspect-ratio:9/17;cursor:pointer;background:var(--srf);animation:cin .45s both;animation-delay:var(--d,0ms);border:1px solid var(--line)}
+@keyframes cin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card:active{transform:scale(.965)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;background:linear-gradient(180deg,transparent,rgba(5,7,10,.8));color:#F2EEE6;pointer-events:none}
+.card figcaption b{display:block;font-size:12px;font-weight:600;line-height:1.25}
+.card figcaption span{font-size:9.5px;opacity:.8}
+.heart{position:absolute;top:7px;right:7px;width:30px;height:30px;border-radius:50%;background:rgba(8,10,13,.55);color:#EDE6D6;display:flex;align-items:center;justify-content:center;transition:.2s;border:1px solid rgba(255,255,255,.14)}
+.heart.on{color:#E08A72}
+.heart.on svg{fill:#E08A72}
+.heart.pop{animation:hpop .35s}
+@keyframes hpop{40%{transform:scale(1.35)}}
+.skel{pointer-events:none}
+.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);animation:shim 1.3s infinite}
+@keyframes shim{from{translate:-100% 0}to{translate:100% 0}}
+.empty{padding:52px 16px;text-align:center;color:var(--dim);font-size:13px;line-height:1.7}
+.empty svg{margin:0 auto 12px;color:var(--line);display:block}
+.info{padding:8px 2px}
+.info-hero{display:flex;gap:14px;align-items:center;background:var(--srf);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.info-hero .ig{width:58px;height:58px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--acc),#1A2129)}
+.info-hero h2{font-size:18px;font-weight:800}
+.info-hero p{font-size:11.5px;color:var(--sub)}
+.info-card{background:var(--srf);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.info-card h3{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--acc);margin-bottom:12px}
+.irow{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.irow:last-child{border-bottom:none}
+.irow span:first-child{color:var(--sub)}
+.irow b{font-weight:600}
+.iseg{display:flex;background:var(--srf2);border-radius:10px;padding:3px;gap:3px}
+.iseg button{padding:6px 13px;border-radius:8px;font-size:12px;font-weight:600;color:var(--sub)}
+.iseg button.on{background:var(--acc);color:#141414}
+#app[data-theme=light] .iseg button.on{color:#fff}
+.tabbar{flex:none;display:flex;border-top:1px solid var(--line);background:var(--srf);padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--dim);padding:7px 4px;border-radius:12px;transition:.2s;position:relative}
+.tabbar button.on{color:var(--acc)}
+.tabbar button.on::before{content:"";position:absolute;top:-7px;width:22px;height:3px;border-radius:3px;background:var(--acc)}
+.tabbar i{position:absolute;top:2px;right:calc(50% - 22px);font-style:normal;font-size:8.5px;background:var(--acc);color:#141414;border-radius:99px;padding:1px 5px;font-weight:700}
+.sheet{position:fixed;inset:0;z-index:20;background:#0b0e12;transform:translateY(100%);transition:transform .32s cubic-bezier(.3,.9,.3,1)}
+.sheet.show{transform:none}
+.sheet .dimg{position:absolute;inset:0}
+.sheet .dimg img{width:100%;height:100%;object-fit:cover;animation:dz .5s both}
+@keyframes dz{from{transform:scale(1.06)}to{transform:none}}
+.dtop{position:absolute;top:0;left:0;right:0;padding:44px 16px 40px;display:flex;background:linear-gradient(180deg,rgba(5,7,10,.65),transparent);z-index:2}
+.dback{width:38px;height:38px;border-radius:50%;background:rgba(8,10,13,.55);border:1px solid rgba(255,255,255,.18);color:#F2EEE6;display:flex;align-items:center;justify-content:center}
+.dback:active{transform:scale(.9)}
+.dbot{position:absolute;left:0;right:0;bottom:0;padding:56px 18px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(5,7,10,.88) 55%);color:#F2EEE6;z-index:2}
+.dbot h2{font-size:24px;font-weight:800;margin-bottom:3px}
+.dbot .dmeta{font-size:11.5px;opacity:.85;margin-bottom:16px}
+.dactions{display:flex;gap:9px;align-items:center}
+.dact{width:46px;height:46px;border-radius:14px;background:rgba(20,25,31,.75);border:1px solid rgba(255,255,255,.16);color:#F2EEE6;display:flex;align-items:center;justify-content:center;flex:none;transition:.2s}
+.dact:active{transform:scale(.9)}
+.dact.on{color:#E08A72}.dact.on svg{fill:#E08A72}
+.dmain{flex:1;height:46px;border-radius:14px;background:var(--acc);color:#141414;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.dmain:active{transform:scale(.97)}
+.targets{position:absolute;left:0;right:0;bottom:0;background:#14191F;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:.3s cubic-bezier(.3,.9,.3,1);z-index:3;color:#F2EEE6;border-top:1px solid #2A323C}
+.targets.show{transform:none}
+.targets h3{font-size:15px;font-weight:700;margin-bottom:14px;text-align:center}
+.trow{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;border-radius:14px;background:#1E252E;border:1px solid #2A323C;margin-bottom:9px;text-align:left;transition:.2s;color:#F2EEE6}
+.trow:active{transform:scale(.97);border-color:var(--acc)}
+.trow svg{color:var(--acc);flex:none}
+.trow b{display:block;font-size:13.5px}
+.trow span{font-size:11px;color:#9AA3AD}
+.sim{position:fixed;inset:0;z-index:30;background:#0b0e12}
+.sim img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:dz .6s both}
+.sim-ui{position:absolute;inset:0;display:flex;flex-direction:column;color:#F5F1E8;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.lock-clock{text-align:center;margin-top:76px}
+.lock-clock .lt{font-size:62px;font-weight:200;letter-spacing:.02em;line-height:1}
+.lock-clock .ld{font-size:13.5px;margin-top:8px;opacity:.92}
+.lock-notif{margin:auto 18px 14px;background:rgba(14,18,23,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;display:flex;gap:11px;align-items:center;font-size:12px}
+.lock-notif .ni{width:32px;height:32px;border-radius:9px;background:var(--acc);display:flex;align-items:center;justify-content:center;color:#141414;flex:none}
+.lock-notif b{display:block;font-size:12px}
+.lock-notif span{opacity:.8;font-size:10.5px}
+.lock-hint{text-align:center;font-size:10.5px;opacity:.75;margin-bottom:8px}
+.home-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 10px;padding:70px 22px 0}
+.hicon{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9.5px}
+.hicon i{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:17px;color:#F2EEE6;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.dots{display:flex;gap:6px;justify-content:center;margin:auto 0 12px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dots i.on{background:#fff}
+.dock{margin:0 14px calc(16px + env(safe-area-inset-bottom));background:rgba(14,18,23,.5);backdrop-filter:blur(8px);border-radius:24px;padding:12px;display:flex;justify-content:space-around;border:1px solid rgba(255,255,255,.1)}
+.dock i{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:#F2EEE6}
+.sim-pill{position:absolute;top:44px;left:50%;translate:-50% 0;display:flex;gap:6px;background:rgba(10,13,17,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px;z-index:3}
+.sim-pill button{padding:7px 14px;border-radius:99px;font-size:11.5px;font-weight:600;color:#C9CFD6}
+.sim-pill button.on{background:var(--acc);color:#141414}
+.sim-close{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;z-index:3;background:rgba(10,13,17,.78);border:1px solid rgba(255,255,255,.2);color:#F2EEE6;font-size:12px;font-weight:600;padding:10px 22px;border-radius:99px;backdrop-filter:blur(6px)}
+#toasts{position:fixed;bottom:86px;left:0;right:0;display:grid;gap:8px;justify-items:center;z-index:50;pointer-events:none}
+.toast{background:rgba(16,20,25,.92);color:#F2EEE6;border:1px solid #39434F;border-left:3px solid var(--acc);padding:11px 18px;border-radius:12px;font-size:12.5px;font-weight:500;animation:tin .3s both;max-width:86%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.out{animation:tout .3s both}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateY(8px)}}
+body.locked #app{overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}}
+</style></head><body>
+<div id="app" data-theme="dark">
+ <header class="hdr">
+  <div class="hdr-top">
+   <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 30 30"><rect x="1" y="1" width="28" height="28" rx="8" fill="none" stroke="var(--acc)" stroke-width="1.6"></rect><path d="M7 19l5-8 4 6 3-4 4 6" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="20.5" cy="9.5" r="2" fill="var(--acc)"></circle></svg>
+    <b id="brandName">Manzara</b><span class="pill" id="brandCount"></span>
+   </div>
+   <div class="hdr-actions">
+    <button class="hbtn" data-action="search-toggle" aria-label="Qidirish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg></button>
+    <button class="hbtn" data-action="theme" aria-label="Mavzu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+   </div>
+  </div>
+  <div class="search-row">
+   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+   <input id="q" placeholder="Fon nomi bo'yicha qidirish…" autocomplete="off">
+   <button data-action="search-clear" aria-label="Tozalash"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div class="chips" id="chips"></div>
+ </header>
+ <main id="main">
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" hidden=""></div>
+  <section id="info" class="info" hidden=""></section>
+ </main>
+ <nav class="tabbar">
+  <button data-action="tab" data-tab="home" class="on"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg>Kashfiyot</button>
+  <button data-action="tab" data-tab="favs"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z"></path></svg>Sevimlilar<i id="favBadge" hidden=""></i></button>
+  <button data-action="tab" data-tab="info"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5m0-8.5v.5"></path></svg>Ma'lumot</button>
+ </nav>
+</div>
+<div id="sheet" class="sheet" hidden=""></div>
+<div id="sim" class="sim" hidden=""></div>
+<div id="toasts"></div>
+<script>var BOOT={"mode":"android","cfg":{"name":"Manzara","accent":"#C89B3C","theme":"dark","cols":2,"res":"1080×2400"},"manifest":[{"id":"w01","file":"wallpapers/w01.jpg","name":"Shom","cat":"Gradient"},{"id":"w02","file":"wallpapers/w02.jpg","name":"Sukunat","cat":"Minimal"},{"id":"w03","file":"wallpapers/w03.jpg","name":"Meridian","cat":"Geometrik"},{"id":"w04","file":"wallpapers/w04.jpg","name":"Qirralar","cat":"Topografik"},{"id":"w05","file":"wallpapers/w05.jpg","name":"Orbita","cat":"Kosmos"},{"id":"w06","file":"wallpapers/w06.jpg","name":"Qumtepa","cat":"To’lqin"},{"id":"w07","file":"wallpapers/w07.jpg","name":"Marjon","cat":"Gradient"},{"id":"w08","file":"wallpapers/w08.jpg","name":"Ufq","cat":"Minimal"},{"id":"w09","file":"wallpapers/w09.jpg","name":"Arka","cat":"Geometrik"},{"id":"w10","file":"wallpapers/w10.jpg","name":"Vodiy","cat":"Topografik"},{"id":"w11","file":"wallpapers/w11.jpg","name":"Tutilish","cat":"Kosmos"},{"id":"w12","file":"wallpapers/w12.jpg","name":"Oqim","cat":"To’lqin"},{"id":"w13","file":"wallpapers/w13.jpg","name":"Tund ko’l","cat":"Gradient"},{"id":"w14","file":"wallpapers/w14.jpg","name":"Yagona nuqta","cat":"Minimal"},{"id":"w15","file":"wallpapers/w15.jpg","name":"Kesim","cat":"Geometrik"},{"id":"w16","file":"wallpapers/w16.jpg","name":"Izochiziq","cat":"Topografik"}]};
+(function MANZARA_APP(BOOT){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var store={
+ get:function(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},
+ set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+var S={
+ mode:BOOT.mode||'web',
+ cfg:Object.assign({name:'Manzara',accent:'#C89B3C',theme:'dark',cols:2,res:'1080\u00d72400'},BOOT.cfg||{}),
+ list:BOOT.manifest||[],
+ favs:new Set(store.get('mz_favs',[])),
+ tab:'home',cat:'all',q:'',detail:null,pushed:false,sim:null,simTimer:0,readySent:false
+};
+var app=$('#app'),grid=$('#grid'),emptyEl=$('#empty'),infoEl=$('#info'),chipsEl=$('#chips'),
+    sheet=$('#sheet'),sim=$('#sim'),toasts=$('#toasts'),qIn=$('#q');
+function isAndroid(){try{return !!(window.Android&&window.Android.isAndroid&&window.Android.isAndroid())}catch(e){return false}}
+function inPreview(){return S.mode==='preview'}
+function toParent(msg){if(inPreview()&&window.parent!==window){try{window.parent.postMessage(Object.assign({source:'manzara-app'},msg),'*')}catch(e){}}}
+function srcOf(w){return inPreview()?w.src:w.file}
+function findW(id){return S.list.find(function(w){return w.id===id})}
+function applyCfg(){
+ app.dataset.theme=S.cfg.theme;
+ app.style.setProperty('--acc',S.cfg.accent);
+ app.style.setProperty('--cols',S.cfg.cols);
+ $('#brandName').textContent=S.cfg.name;
+ document.title=S.cfg.name;
+ if(isAndroid()){try{window.Android.setBars(S.cfg.theme==='dark'?'#101418':'#F4F1EA',S.cfg.theme==='dark')}catch(e){}}
+}
+function cats(){var seen=[],out=[];S.list.forEach(function(w){if(seen.indexOf(w.cat)<0){seen.push(w.cat);out.push(w.cat)}});return out}
+function filtered(){
+ var q=S.q.trim().toLowerCase();
+ return S.list.filter(function(w){
+  if(S.tab==='favs'&&!S.favs.has(w.id))return false;
+  if(S.cat!=='all'&&w.cat!==S.cat)return false;
+  if(q&&(w.name+' '+w.cat).toLowerCase().indexOf(q)<0)return false;
+  return true;
+ });
+}
+var HEART='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z"/></svg>';
+function renderChips(){
+ var cs=cats(),html='<button class="chip'+(S.cat==='all'?' on':'')+'" data-action="chip" data-cat="all">Barchasi</button>';
+ cs.forEach(function(c){html+='<button class="chip'+(S.cat===c?' on':'')+'" data-action="chip" data-cat="'+esc(c)+'">'+esc(c)+'</button>'});
+ chipsEl.innerHTML=html;
+ chipsEl.style.display=S.tab==='info'?'none':'flex';
+}
+function renderGrid(){
+ var loading=inPreview()&&!S.list.length;
+ var items=filtered();
+ $('#brandCount').textContent=S.list.length?S.list.length+' ta':'…';
+ var fb=$('#favBadge');fb.hidden=!S.favs.size;fb.textContent=S.favs.size;
+ if(loading){
+  var sk='';for(var i=0;i<6;i++)sk+='<div class="card skel" style="--d:'+(i*60)+'ms"></div>';
+  grid.innerHTML=sk;grid.hidden=false;emptyEl.hidden=true;return;
+ }
+ if(!items.length){
+  grid.innerHTML='';grid.hidden=true;emptyEl.hidden=false;
+  emptyEl.innerHTML=S.tab==='favs'
+   ?'<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z"/></svg>Hali sevimlilar yo\u2019q.<br>Kartadagi yurakcha tugmasini bosing.'
+   :'<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8.5 11h5"/></svg>Hech narsa topilmadi.<br>Qidiruv yoki filtrni o\u2019zgartiring.';
+  return;
+ }
+ emptyEl.hidden=true;grid.hidden=false;
+ grid.innerHTML=items.map(function(w,i){
+  var f=S.favs.has(w.id);
+  return '<figure class="card" data-action="open" data-id="'+w.id+'" style="--d:'+Math.min(i,10)*40+'ms">'
+   +'<img src="'+srcOf(w)+'" alt="'+esc(w.name)+'" loading="lazy">'
+   +'<figcaption><b>'+esc(w.name)+'</b><span>'+esc(w.cat)+'</span></figcaption>'
+   +'<button class="heart'+(f?' on':'')+'" data-action="fav" data-id="'+w.id+'" aria-label="Sevimli">'+HEART+'</button></figure>';
+ }).join('');
+}
+function renderTabs(){
+ document.querySelectorAll('.tabbar button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===S.tab)});
+}
+function renderInfo(){
+ var dark=S.cfg.theme==='dark';
+ infoEl.innerHTML=
+ '<div class="info-hero"><div class="ig"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F2EDE2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-8 4 6 3-4 4 6"/><circle cx="17.5" cy="6.5" r="1.8"/></svg></div>'
+ +'<div><h2>'+esc(S.cfg.name)+'</h2><p>v1.0 \u00b7 offline fon to\u2019plami</p></div></div>'
+ +'<div class="info-card"><h3>TO\u2019PLAM</h3>'
+ +'<div class="irow"><span>Fonlar soni</span><b>'+S.list.length+' ta</b></div>'
+ +'<div class="irow"><span>O\u2019lcham</span><b>'+esc(S.cfg.res)+'</b></div>'
+ +'<div class="irow"><span>Kategoriyalar</span><b>'+cats().length+' ta</b></div>'
+ +'<div class="irow"><span>Manba</span><b>'+(isAndroid()?'ilova ichida (assets)':inPreview()?'jonli preview':'brauzer')+'</b></div></div>'
+ +'<div class="info-card"><h3>KO\u2019RINISH</h3>'
+ +'<div class="irow"><span>Mavzu</span><span class="iseg"><button data-action="set-theme" data-v="dark" class="'+(dark?'on':'')+'">Tun</button><button data-action="set-theme" data-v="light" class="'+(!dark?'on':'')+'">Kun</button></span></div>'
+ +'<div class="irow"><span>Ustunlar</span><span class="iseg"><button data-action="set-cols" data-v="2" class="'+(S.cfg.cols===2?'on':'')+'">2</button><button data-action="set-cols" data-v="3" class="'+(S.cfg.cols===3?'on':'')+'">3</button></span></div></div>'
+ +'<div class="info-card"><h3>FON O\u2019RNATISH</h3><p style="font-size:12px;color:var(--sub);line-height:1.7">Fon rasmini oching va \u201cFon qilish\u201d tugmasini bosing — bosh ekran, qulf ekrani yoki ikkalasini tanlang. '+(isAndroid()?'Fon tizim WallpaperManager orqali o\u2019rnatiladi.':'Bu preview\u2019da natija simulyatsiya qilinadi.')+'</p></div>';
+}
+function render(){
+ renderChips();renderTabs();
+ var info=S.tab==='info';
+ infoEl.hidden=!info;grid.hidden=info;emptyEl.hidden=true;
+ if(info){renderInfo()}else{renderGrid()}
+}
+function toast(msg){
+ var t=document.createElement('div');t.className='toast';t.textContent=msg;
+ toasts.appendChild(t);
+ while(toasts.children.length>2)toasts.firstChild.remove();
+ setTimeout(function(){t.classList.add('out');setTimeout(function(){t.remove()},320)},2300);
+}
+/* ---- detail ---- */
+function openDetail(id,noPush){
+ var w=findW(id);if(!w)return;
+ S.detail=id;
+ var f=S.favs.has(id);
+ sheet.innerHTML=
+ '<div class="dimg"><img src="'+srcOf(w)+'" alt="'+esc(w.name)+'"></div>'
+ +'<div class="dtop"><button class="dback" data-action="back" aria-label="Orqaga"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>'
+ +'<div class="dbot"><h2>'+esc(w.name)+'</h2><div class="dmeta">'+esc(w.cat)+' \u00b7 '+esc(S.cfg.res)+' px \u00b7 JPG</div>'
+ +'<div class="dactions">'
+ +'<button class="dact'+(f?' on':'')+'" data-action="fav" data-id="'+id+'" aria-label="Sevimli">'+HEART+'</button>'
+ +'<button class="dact" data-action="download" data-id="'+id+'" aria-label="Yuklab olish"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button>'
+ +'<button class="dmain" data-action="targets"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-8 4 6 3-4 4 6"/><circle cx="17.5" cy="6.5" r="1.8"/></svg>Fon qilish</button>'
+ +'</div></div>'
+ +'<div class="targets" id="targets"><h3>Qayerga o\u2019rnatamiz?</h3>'
+ +'<button class="trow" data-action="apply" data-t="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg><span><b>Bosh ekran</b><span>Ish stoli foniga</span></span></button>'
+ +'<button class="trow" data-action="apply" data-t="2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Qulf ekrani</b><span>Lock screen foniga</span></span></button>'
+ +'<button class="trow" data-action="apply" data-t="3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18.5h4"/></svg><span><b>Ikkalasi</b><span>Bosh + qulf ekran</span></span></button>'
+ +'</div>';
+ sheet.hidden=false;
+ requestAnimationFrame(function(){sheet.classList.add('show')});
+ document.body.classList.add('locked');
+ if(!noPush){try{history.pushState({mz:1},'');S.pushed=true}catch(e){}}
+}
+function closeDetail(fromPop){
+ if(S.detail===null)return;
+ S.detail=null;
+ sheet.classList.remove('show');
+ document.body.classList.remove('locked');
+ setTimeout(function(){if(S.detail===null){sheet.hidden=true;sheet.innerHTML=''}},330);
+ if(!fromPop&&S.pushed){S.pushed=false;try{history.back()}catch(e){}}
+ if(fromPop)S.pushed=false;
+}
+/* ---- simulyatsiya (preview) ---- */
+var UZ_OY=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+var UZ_KUN=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
+function simClock(){
+ var t=$('#simTime'),d=$('#simDate');if(!t)return;
+ var n=new Date();
+ t.textContent=n.getHours()+':'+String(n.getMinutes()).padStart(2,'0');
+ if(d)d.textContent=UZ_KUN[n.getDay()]+', '+n.getDate()+'-'+UZ_OY[n.getMonth()];
+}
+var MOCK=[['Telefon','#3E7C74','M'],['Xabar','#5B7A99','X'],['Kamera','#8E4A5B','K'],['Soat','#A6503C','S'],['Galereya','#7A8B5E','G'],['Xarita','#C89B3C','X'],['Pochta','#5B7A99','P'],['Do\u2019kon','#3E7C74','D']];
+function openSim(target,w){
+ if(!w)return;
+ S.sim=target;
+ var html='<img class="bg" src="'+srcOf(w)+'" alt="">';
+ html+='<div class="sim-pill"><button data-action="sim-switch" data-t="2" class="'+(target===2?'on':'')+'">Qulf</button><button data-action="sim-switch" data-t="1" class="'+(target===1?'on':'')+'">Bosh ekran</button></div>';
+ if(target===2){
+  html+='<div class="sim-ui"><div class="lock-clock"><div class="lt" id="simTime"></div><div class="ld" id="simDate"></div></div>'
+   +'<div class="lock-notif"><div class="ni"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-8 4 6 3-4 4 6"/></svg></div>'
+   +'<div><b>'+esc(S.cfg.name)+' \u00b7 hozir</b><span>Yangi fon muvaffaqiyatli o\u2019rnatildi</span></div></div>'
+   +'<div class="lock-hint">\u201c'+esc(w.name)+'\u201d \u00b7 qulf ekrani ko\u2019rinishi</div></div>';
+ }else{
+  html+='<div class="sim-ui"><div class="home-grid">';
+  MOCK.forEach(function(m){html+='<div class="hicon"><i style="background:linear-gradient(140deg,'+m[1]+',#1A2129)">'+m[2]+'</i>'+m[0]+'</div>'});
+  html+='</div><div class="dots"><i class="on"></i><i></i><i></i></div><div class="dock">';
+  MOCK.slice(0,4).forEach(function(m){html+='<i style="background:linear-gradient(140deg,'+m[1]+',#1A2129)">'+m[2]+'</i>'});
+  html+='</div></div>';
+ }
+ html+='<button class="sim-close" data-action="sim-close">Yopish \u00d7</button>';
+ sim.innerHTML=html;sim.hidden=false;
+ clearInterval(S.simTimer);
+ if(target===2){simClock();S.simTimer=setInterval(simClock,1000)}
+}
+function closeSim(){
+ S.sim=null;clearInterval(S.simTimer);S.simTimer=0;
+ sim.hidden=true;sim.innerHTML='';
+}
+/* ---- amallar ---- */
+function doFav(id,btn){
+ var w=findW(id);if(!w)return;
+ if(S.favs.has(id))S.favs.delete(id);else S.favs.add(id);
+ store.set('mz_favs',[...S.favs]);
+ if(btn){btn.classList.toggle('on',S.favs.has(id));btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop')}
+ var fb=$('#favBadge');fb.hidden=!S.favs.size;fb.textContent=S.favs.size;
+ if(S.tab==='favs')renderGrid();
+ else{document.querySelectorAll('.heart[data-id="'+id+'"]').forEach(function(h){h.classList.toggle('on',S.favs.has(id))})}
+}
+function doDownload(id){
+ var w=findW(id);if(!w)return;
+ if(isAndroid()){
+  try{var r=window.Android.saveImage(w.file,'manzara-'+id+'.jpg');
+   toast(r==='ok'?'Galereyaga saqlandi \u2713':'Xato: '+r)}catch(e){toast('Saqlashda xato')}
+ }else if(inPreview()){toParent({type:'download',id:id})}
+ else{var a=document.createElement('a');a.href=srcOf(w);a.download='manzara-'+id+'.jpg';document.body.appendChild(a);a.click();a.remove();toast('Yuklab olish boshlandi')}
+}
+function doApply(t){
+ var w=findW(S.detail)||S.list[0];if(!w)return;
+ var tg=$('#targets');if(tg)tg.classList.remove('show');
+ if(isAndroid()){
+  try{var r=window.Android.setWallpaper(w.file,t);
+   toast(r==='ok'?'Fon rasmi o\u2019rnatildi \u2713':'Xato: '+r)}catch(e){toast('O\u2019rnatishda xato')}
+ }else if(inPreview()){
+  openSim(t,w);toParent({type:'applied',target:t});
+ }else{doDownload(w.id)}
+}
+/* ---- hodisalar ---- */
+document.body.addEventListener('click',function(e){
+ var el=e.target.closest('[data-action]');if(!el)return;
+ var a=el.dataset.action;
+ if(a==='open')openDetail(el.dataset.id);
+ else if(a==='fav'){e.stopPropagation();doFav(el.dataset.id,el)}
+ else if(a==='back')closeDetail(false);
+ else if(a==='targets'){var tg=$('#targets');if(tg)tg.classList.add('show')}
+ else if(a==='apply')doApply(parseInt(el.dataset.t,10));
+ else if(a==='download')doDownload(el.dataset.id);
+ else if(a==='chip'){S.cat=el.dataset.cat;render()}
+ else if(a==='tab'){S.tab=el.dataset.tab;if(S.tab!=='favs')S.cat='all';render();$('#main').scrollTop=0}
+ else if(a==='search-toggle'){app.classList.toggle('search-open');if(app.classList.contains('search-open'))qIn.focus();else{qIn.value='';S.q='';render()}}
+ else if(a==='search-clear'){qIn.value='';S.q='';render();qIn.focus()}
+ else if(a==='theme'){S.cfg.theme=S.cfg.theme==='dark'?'light':'dark';store.set('mz_theme',S.cfg.theme);applyCfg();render();toParent({type:'config',patch:{theme:S.cfg.theme}})}
+ else if(a==='set-theme'){S.cfg.theme=el.dataset.v;store.set('mz_theme',S.cfg.theme);applyCfg();render();toParent({type:'config',patch:{theme:S.cfg.theme}})}
+ else if(a==='set-cols'){S.cfg.cols=parseInt(el.dataset.v,10);applyCfg();render();toParent({type:'config',patch:{cols:S.cfg.cols}})}
+ else if(a==='sim-close')closeSim();
+ else if(a==='sim-switch'){var w=S.list.find(function(x){return srcOf(x)===(sim.querySelector('img.bg')||{}).src})||findW(S.detail)||S.list[0];openSim(parseInt(el.dataset.t,10),w)}
+});
+var qDeb=0;
+qIn.addEventListener('input',function(){clearTimeout(qDeb);qDeb=setTimeout(function(){S.q=qIn.value;render()},120)});
+window.addEventListener('popstate',function(){if(S.sim!==null){closeSim();return}if(S.detail!==null)closeDetail(true)});
+window.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){if(S.sim!==null)closeSim();else if(S.detail!==null)closeDetail(false)}
+});
+window.addEventListener('message',function(e){
+ var d=e.data;if(!d||d.source!=='manzara-studio')return;
+ if(d.type==='init'||d.type==='config'){
+  if(d.config)S.cfg=Object.assign(S.cfg,d.config);
+  applyCfg();
+  if(d.wallpapers){S.list=d.wallpapers;if(S.detail&&!findW(S.detail)){closeDetail(true);closeSim()}render()}
+  else render();
+ }else if(d.type==='wallpapers'){
+  S.list=d.wallpapers||[];
+  if(S.detail&&!findW(S.detail)){closeDetail(true);closeSim()}
+  render();
+ }else if(d.type==='open'){
+  if(S.sim!==null)closeSim();
+  S.tab='home';render();openDetail(d.id);
+ }else if(d.type==='simulate'){
+  var w=findW(S.detail)||S.list[0];if(w)openSim(d.target,w);
+ }
+});
+/* ---- boot ---- */
+var savedTheme=store.get('mz_theme',null);
+if(savedTheme&&!BOOT.cfg)S.cfg.theme=savedTheme;
+applyCfg();render();
+toParent({type:'ready'});
+})(BOOT);</script></body></html>
